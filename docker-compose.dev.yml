@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: ../fleetpulse-api
+    command: npm run dev
+    volumes:
+      - ../fleetpulse-api/src:/app/src
+    environment:
+      - NODE_ENV=development
+
+  notifications:
+    build:
+      context: ../fleetpulse-notifications
+    command: ./gradlew run --continuous
+    volumes:
+      - ../fleetpulse-notifications/src:/app/src
+
+  ui:
+    build:
+      context: ../fleetpulse-ui
+    command: npx ng serve --host 0.0.0.0 --poll 2000
+    ports:
+      - "4200:4200"
+    volumes:
+      - ../fleetpulse-ui/src:/app/src
